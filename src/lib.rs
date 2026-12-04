@@ -4,7 +4,7 @@ mod basic;
 pub mod bevy_systems;
 mod forward_cursor;
 #[path = "../mtds/mod.rs"]
-mod methods;
+mod mtds;
 mod state_machine_plugin;
 mod state_machine_systems;
 #[cfg(any(test, feature = "testing"))]
