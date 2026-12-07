@@ -50,3 +50,12 @@ check:
     prek run --all-files
 
 ci: build check
+
+# Reject AI attribution trailers in commit messages (commit-msg hook).
+no-coauthor MSG_FILE:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if grep -qiE '^(Co-Authored-By:|.*Generated with \[?Claude)' "{{ MSG_FILE }}"; then
+        echo "Commit message has an AI attribution trailer (Co-Authored-By / Generated with). Remove it." >&2
+        exit 1
+    fi
